@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12345a">
+<title>Aditya Plumbing Accounts</title>
+<style>
+
+:root{
+ --navy:#102b46;--blue:#087f8c;--teal:#10a6a0;--bg:#f3f7f8;--card:#ffffff;
+ --muted:#687985;--line:#e2eaec;--green:#168653;--red:#c44747;--ink:#172b3a;
+ --shadow:0 8px 24px rgba(16,43,70,.07)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+header{
+ background:linear-gradient(125deg,#102b46 0%,#124b61 58%,#087f8c 100%);
+ color:#fff;padding:22px 17px 25px;position:sticky;top:0;z-index:10;
+ border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(16,43,70,.16)
+}
+header:before{content:"";display:block;width:38px;height:4px;border-radius:8px;background:#45d0c4;margin-bottom:12px}
+header h1{font-size:21px;letter-spacing:-.4px;margin:0 0 4px;font-weight:800}
+header p{margin:0;color:#d5eff0;font-size:12px;letter-spacing:.2px}
+main{max-width:760px;margin:auto;padding:12px 13px 36px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 1px 13px;scrollbar-width:none;position:sticky;top:94px;z-index:8;background:var(--bg)}
+nav::-webkit-scrollbar{display:none}
+nav button,.btn{
+ border:1px solid transparent;border-radius:13px;padding:11px 14px;background:#e7eff1;color:#355365;
+ font-weight:700;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer;transition:.15s
+}
+nav button.active,.primary{background:var(--navy);color:#fff;box-shadow:0 5px 12px rgba(16,43,70,.15)}
+nav button:active,.btn:active{transform:scale(.98)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin:11px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:15px 14px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 14px rgba(16,43,70,.045);min-height:92px}
+.stat small{display:block;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.25px}
+.stat strong{font-size:21px;display:block;margin-top:7px;letter-spacing:-.5px;color:var(--navy);overflow-wrap:anywhere}
+#dReceived{color:var(--green)}#dBalance{color:var(--red)}#dDays{color:var(--blue)}
+h2{font-size:17px;letter-spacing:-.2px;margin:2px 0 13px;color:var(--navy)}
+h3{font-size:15px;margin:0 0 8px;color:var(--navy)}
+label{display:block;font-size:12px;font-weight:700;color:#526674;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px 13px;border:1px solid #d6e1e5;border-radius:12px;background:#fbfdfd;font:inherit;font-size:14px;color:var(--ink);outline:none;min-height:45px}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(16,166,160,.12);background:#fff}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{cursor:pointer}
+.full{width:100%;margin-top:12px;min-height:46px}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.itemtop b{color:var(--navy);font-size:14px}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.amount{font-weight:800;color:var(--green);white-space:nowrap}
+.pill{font-size:11px;font-weight:750;padding:5px 9px;border-radius:30px;background:#e6f6ed;color:var(--green);white-space:nowrap}
+.danger{background:#fff0ef;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#f8fbfc;color:#365263}
+.actions button:last-child{color:var(--red)}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}
+small.note{display:block;color:var(--muted);line-height:1.6;margin-top:10px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+#dashboard .card{margin-top:13px}
+#dashBuildings .item:first-child{padding-top:4px}
+@media(max-width:420px){
+ main{padding-left:11px;padding-right:11px}
+ header{padding-left:15px;padding-right:15px}
+ .row{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}
+ .stat{padding:12px 10px;min-height:86px}
+ .stat strong{font-size:19px}
+ nav{top:94px}
+}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#12345a"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="./icons/icon-192.png"></head>
+<body>
+<header><h1>Aditya Plumbing Accounts</h1><p>YOUR WORK · YOUR PAYMENTS · YOUR BALANCE</p></header>
+<main>
+<nav id="tabs">
+<button class="active" data-tab="dashboard">Dashboard</button>
+<button data-tab="buildings">Buildings</button>
+<button data-tab="work">Work Log</button>
+<button data-tab="extra">Extra Jobs</button>
+<button data-tab="payments">Payments</button>
+<button data-tab="backup">Data Backup</button>
+</nav>
+
+<section id="dashboard">
+<div class="grid">
+<div class="stat"><small>Total Work Amount</small><strong id="dTotal">₹0</strong></div>
+<div class="stat"><small>Total Received</small><strong id="dReceived">₹0</strong></div>
+<div class="stat"><small>Balance Due</small><strong id="dBalance">₹0</strong></div>
+<div class="stat"><small>Total Work Days</small><strong id="dDays">0</strong></div>
+</div>
+<div class="card"><h2>Building Summary</h2><div id="dashBuildings" class="muted">No buildings added yet.</div></div>
+</section>
+
+<section id="buildings" class="hidden">
+<div class="card">
+<h2 id="buildingFormTitle">Add Building</h2>
+<input type="hidden" id="buildingId">
+<label>Building / Site Name *</label><input id="bName" placeholder="Example: Lakshmi Residency">
+<div class="row">
+<div><label>Owner Name</label><input id="bOwner" placeholder="Owner name"></div>
+<div><label>Phone Number</label><input id="bPhone" inputmode="tel" placeholder="Phone number"></div>
+</div>
+<label>Building Address / Location</label><textarea id="bAddress" placeholder="Area, street or location"></textarea>
+<div class="row">
+<div><label>Work Start Date</label><input id="bStart" type="date"></div>
+<div><label>Expected / Actual End Date</label><input id="bEnd" type="date"></div>
+</div>
+<label>Number of Bathrooms</label><input id="bBathrooms" type="number" min="0" step="1" placeholder="Example: 8">
+<label>Main Plumbing Work Amount (₹)</label><input id="bAmount" type="number" min="0" step="0.01" placeholder="0">
+<label>Main Work Description</label><textarea id="bDescription" placeholder="Example: Full bathroom plumbing, tank and lower pipeline..."></textarea>
+<label>General Notes</label><textarea id="bNotes" placeholder="Any important details"></textarea>
+<button class="btn primary full" onclick="saveBuilding()">Save Building</button>
+<button class="btn full" onclick="clearBuildingForm()">Clear</button>
+</div>
+<div class="card"><h2>All Buildings</h2><div id="buildingList" class="muted">No buildings added yet.</div></div>
+</section>
+
+<section id="work" class="hidden">
+<div class="card">
+<h2>Add Work Entry</h2>
+<label>Building *</label><select id="wBuilding"></select>
+<div class="row">
+<div><label>Work Date *</label><input id="wDate" type="date"></div>
+<div><label>Number of Days *</label><input id="wDays" type="number" min="0.5" step="0.5" value="1"></div>
+</div>
+<label>Work Location / Area</label><input id="wLocation" placeholder="Example: 2nd floor, Bathroom 1">
+<label>Work Details *</label><textarea id="wDetails" placeholder="Example: 2 bathrooms pipeline, wall mixer fitting..."></textarea>
+<label>Bathrooms Covered (optional)</label><input id="wBathrooms" type="number" min="0" step="1" placeholder="Number of bathrooms">
+<button class="btn primary full" onclick="saveWork()">Save Work Entry</button>
+</div>
+<div class="card"><h2>Work History</h2><div id="workList" class="muted">No work entries yet.</div></div>
+</section>
+
+<section id="extra" class="hidden">
+<div class="card"><h2>Add Extra Work</h2>
+<label>Building *</label><select id="eBuilding"></select>
+<div class="row"><div><label>Work Date *</label><input id="eDate" type="date"></div><div><label>Extra Work Amount (₹) *</label><input id="eAmount" type="number" min="0.01" step="0.01" placeholder="0"></div></div>
+<label>Where did you do the work?</label><input id="eLocation" placeholder="Example: Ground floor kitchen">
+<label>What extra work did you do? *</label><textarea id="eDetails" placeholder="Example: Additional tap point, leakage repair..."></textarea>
+<button class="btn primary full" onclick="saveExtra()">Save Extra Work</button></div>
+<div class="card"><h2>Extra Work History</h2><div id="extraList" class="muted">No extra work yet.</div></div>
+</section>
+
+<section id="payments" class="hidden">
+<div class="card">
+<h2>Add Payment</h2>
+<label>Building *</label><select id="pBuilding"></select>
+<div class="row">
+<div><label>Payment Date *</label><input id="pDate" type="date"></div>
+<div><label>Amount Received (₹) *</label><input id="pAmount" type="number" min="0.01" step="0.01" placeholder="0"></div>
+</div>
+<div class="row">
+<div><label>Payment Method</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></div>
+<div><label>Payment Type</label><select id="pType"><option>Main Work</option><option>Extra Work</option></select></div>
+</div>
+<label>Notes</label><input id="pNotes" placeholder="Reference or details">
+<button class="btn primary full" onclick="savePayment()">Save Payment</button>
+</div>
+<div class="card"><h2>Payment History</h2><div id="paymentList" class="muted">No payments yet.</div></div>
+</section>
+
+<section id="backup" class="hidden">
+<div class="card">
+<h2>Backup & Restore</h2>
+<p class="muted">Your entries are saved on this phone/browser. Download a backup file regularly, then upload that file to your Google Drive.</p>
+<button class="btn primary full" onclick="downloadBackup()">Download Backup for Google Drive</button>
+<label>Restore from a backup file</label><input id="restoreFile" type="file" accept=".json,application/json">
+<button class="btn full" onclick="restoreBackup()">Restore Backup</button>
+<small class="note">This first version does not connect directly to Google Drive or sync automatically. Keep your backup file safe. Restoring replaces the current app data with the backup data.</small>
+</div>
+<div class="card"><h3>Data on this phone</h3><div id="backupInfo" class="muted"></div></div>
+</section>
+</main>
+<script>
+const KEY='aditya_plumbing_accounts_v1';
+let data=loadData();
+function loadData(){try{let d=JSON.parse(localStorage.getItem(KEY))||{};return{buildings:d.buildings||[],works:d.works||[],payments:d.payments||[],extras:d.extras||[]}}catch(e){return{buildings:[],works:[],payments:[],extras:[]}}}
+function saveData(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bname(bid){return data.buildings.find(b=>b.id===bid)?.name||'Unknown building'}
+function received(bid){return data.payments.filter(p=>p.bid===bid).reduce((s,p)=>s+Number(p.amount||0),0)}
+function extra(bid){return data.payments.filter(p=>p.bid===bid&&p.type==='Extra Work').reduce((s,p)=>s+Number(p.amount||0),0)}
+function extraTotal(bid){return data.extras.filter(e=>e.bid===bid).reduce((s,e)=>s+Number(e.amount||0),0)}
+function totalWork(b){return Number(b.amount||0)+extra(b.id)}
+function balance(b){return totalWork(b)-received(b.id)}
+function totalDays(bid){return data.works.filter(w=>w.bid===bid).reduce((s,w)=>s+Number(w.days||0),0)}
+function tab(name){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));render()}
+document.querySelectorAll('nav button').forEach(x=>x.addEventListener('click',()=>tab(x.dataset.tab)));
+function saveBuilding(){
+ const name=document.getElementById('bName').value.trim();if(!name){alert('Enter building / site name.');return}
+ const bid=document.getElementById('buildingId').value;
+ const b={id:bid||id(),name,owner:bOwner.value.trim(),phone:bPhone.value.trim(),address:bAddress.value.trim(),start:bStart.value,end:bEnd.value,amount:Number(bAmount.value||0),bathrooms:Number(bBathrooms.value||0),description:bDescription.value.trim(),notes:bNotes.value.trim()};
+ if(bid){data.buildings=data.buildings.map(x=>x.id===bid?b:x)}else data.buildings.push(b);
+ clearBuildingForm();saveData();alert('Building saved.');
+}
+function clearBuildingForm(){['buildingId','bName','bOwner','bPhone','bAddress','bStart','bEnd','bBathrooms','bAmount','bDescription','bNotes'].forEach(x=>document.getElementById(x).value='');buildingFormTitle.textContent='Add Building'}
+function editBuilding(bid){const b=data.buildings.find(x=>x.id===bid);if(!b)return;tab('buildings');buildingId.value=b.id;bName.value=b.name;bOwner.value=b.owner;bPhone.value=b.phone;bAddress.value=b.address;bStart.value=b.start;bEnd.value=b.end;bBathrooms.value=b.bathrooms||'';bAmount.value=b.amount;bDescription.value=b.description||'';bNotes.value=b.notes;buildingFormTitle.textContent='Edit Building';window.scrollTo(0,0)}
+function deleteBuilding(bid){if(!confirm('Delete this building and its work/payment records?'))return;data.buildings=data.buildings.filter(b=>b.id!==bid);data.works=data.works.filter(w=>w.bid!==bid);data.extras=data.extras.filter(e=>e.bid!==bid);data.payments=data.payments.filter(p=>p.bid!==bid);saveData()}
+function saveWork(){
+ const bid=wBuilding.value,details=wDetails.value.trim(),date=wDate.value,days=Number(wDays.value);
+ if(!bid||!details||!date||!(days>0)){alert('Select a building and enter work date, details and days.');return}
+ data.works.push({id:id(),bid,date,days,location:wLocation.value.trim(),details,bathrooms:Number(wBathrooms.value||0)});
+ wDetails.value='';wLocation.value='';wBathrooms.value='';wDays.value='1';saveData();alert('Work entry saved.');
+}
+function deleteWork(wid){if(confirm('Delete this work entry?')){data.works=data.works.filter(w=>w.id!==wid);saveData()}}
+function saveExtra(){
+ const bid=eBuilding.value,date=eDate.value,amount=Number(eAmount.value),details=eDetails.value.trim();
+ if(!bid||!date||!(amount>0)||!details){alert('Select a building and enter date, details and a valid amount.');return}
+ data.extras.push({id:id(),bid,date,amount,location:eLocation.value.trim(),details});
+ eAmount.value='';eLocation.value='';eDetails.value='';saveData();alert('Extra work saved.');
+}
+function deleteExtra(eid){if(confirm('Delete this extra work record?')){data.extras=data.extras.filter(e=>e.id!==eid);saveData()}}
+function savePayment(){
+ const bid=pBuilding.value,date=pDate.value,amount=Number(pAmount.value);
+ if(!bid||!date||!(amount>0)){alert('Select a building, date and valid amount.');return}
+ data.payments.push({id:id(),bid,date,amount,method:pMethod.value,type:pType.value,notes:pNotes.value.trim()});
+ pAmount.value='';pNotes.value='';saveData();alert('Payment saved.');
+}
+function deletePayment(pid){if(confirm('Delete this payment record?')){data.payments=data.payments.filter(p=>p.id!==pid);saveData()}}
+function render(){
+ dTotal.textContent=money(data.buildings.reduce((s,b)=>s+totalWork(b),0));
+ dReceived.textContent=money(data.payments.reduce((s,p)=>s+Number(p.amount||0),0));
+ dBalance.textContent=money(data.buildings.reduce((s,b)=>s+balance(b),0));
+ dDays.textContent=data.works.reduce((s,w)=>s+Number(w.days||0),0);
+ dashBuildings.innerHTML=data.buildings.length?data.buildings.map(b=>`<div class="item"><div class="itemtop"><b>${esc(b.name)}</b><span class="pill">${money(balance(b))} due</span></div><div class="muted">Main ${money(b.amount)} + Extra ${money(extraTotal(b.id))} = Total ${money(totalWork(b))}<br>Received: ${money(received(b.id))} · Days: ${totalDays(b.id)} · Bathrooms: ${b.bathrooms||0}</div></div>`).join(''):'No buildings added yet.';
+ const opts='<option value="">Select building</option>'+data.buildings.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('');
+ wBuilding.innerHTML=opts;eBuilding.innerHTML=opts;pBuilding.innerHTML=opts;
+ buildingList.innerHTML=data.buildings.length?data.buildings.map(b=>`<div class="item"><div class="itemtop"><b>${esc(b.name)}</b><span class="amount">${money(balance(b))} due</span></div><div class="muted">${esc(b.owner||'')} ${b.phone?'· '+esc(b.phone):''}<br>Main ${money(b.amount)} + Extra ${money(extraTotal(b.id))} = Total ${money(totalWork(b))} · Received ${money(received(b.id))}<br>Work days ${totalDays(b.id)} · Bathrooms ${b.bathrooms||0}<br>Start ${esc(b.start||'Not set')}</div><div class="actions"><button onclick="editBuilding('${b.id}')">Edit</button><button onclick="deleteBuilding('${b.id}')">Delete</button></div></div>`).join(''):'No buildings added yet.';
+ const works=[...data.works].sort((a,b)=>b.date.localeCompare(a.date));
+ workList.innerHTML=works.length?works.map(w=>`<div class="item"><div class="itemtop"><b>${esc(bname(w.bid))}</b><span class="muted">${esc(w.date)}</span></div><div>${esc(w.details)}</div><div class="muted">${esc(w.location||'Location not entered')} · ${w.days} day(s) ${w.bathrooms? '· '+w.bathrooms+' bathroom(s)':''}</div><div class="actions"><button onclick="deleteWork('${w.id}')">Delete</button></div></div>`).join(''):'No work entries yet.';
+ const pays=[...data.payments].sort((a,b)=>b.date.localeCompare(a.date));
+ paymentList.innerHTML=pays.length?pays.map(p=>`<div class="item"><div class="itemtop"><b>${esc(bname(p.bid))}</b><span class="amount">${money(p.amount)}</span></div><div class="muted">${esc(p.date)} · ${esc(p.method)} · ${esc(p.type)} ${p.notes?'· '+esc(p.notes):''}</div><div class="actions"><button onclick="deletePayment('${p.id}')">Delete</button></div></div>`).join(''):'No payments yet.';
+ const extras=[...data.extras].sort((a,b)=>b.date.localeCompare(a.date));
+ extraList.innerHTML=extras.length?extras.map(e=>`<div class="item"><div class="itemtop"><b>${esc(bname(e.bid))}</b><span class="amount">${money(e.amount)}</span></div><div>${esc(e.details)}</div><div class="muted">${esc(e.date)} · ${esc(e.location||'Location not entered')}</div><div class="actions"><button onclick="deleteExtra('${e.id}')">Delete</button></div></div>`).join(''):'No extra work yet.';
+ backupInfo.textContent=`${data.buildings.length} building(s), ${data.works.length} work entries, ${data.extras.length} extra work entries, ${data.payments.length} payments saved on this phone.`;
+}
+function downloadBackup(){
+ const blob=new Blob([JSON.stringify({app:'Aditya Plumbing Accounts',version:2,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Aditya_Plumbing_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+function restoreBackup(){
+ const f=restoreFile.files[0];if(!f){alert('Choose a backup JSON file first.');return}
+ const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.data||!Array.isArray(x.data.buildings)||!Array.isArray(x.data.works)||!Array.isArray(x.data.payments))throw Error();if(!confirm('Restore backup? Current data will be replaced.'))return;data=x.data;data.extras=data.extras||[];saveData();alert('Backup restored.')}catch(e){alert('Invalid backup file.')}};r.readAsText(f);
+}
+const today=new Date().toISOString().slice(0,10);wDate.value=today;eDate.value=today;pDate.value=today;render();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body>
+</html>
